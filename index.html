@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Profissional - Chácara Irmãos Uchôa</title>
+    
+    <!-- Bootstrap CSS (Framework para layout e componentes) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts & Icons (Para um visual mais elegante) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Estilos CSS Internos (Toda a personalização visual fica aqui) -->
+    <style>
+        /* Paleta de Cores: Rústico (Marrom e Amarelo) */
+        :root {
+            --primary-brown: #5d4037;      /* Marrom escuro para títulos e botões */
+            --secondary-brown: #795548;   /* Marrom médio para filtros */
+            --accent-yellow: #ffc107;     /* Amarelo quente para preços */
+            --light-bg: #f5f5f0;          /* Fundo bege, como papel reciclado */
+            --card-bg: #ffffff;           /* Fundo branco para os cards */
+            --primary-text: #4e342e;      /* Marrom café para texto principal */
+            --border-color: #d7ccc8;      /* Bege acinzentado para bordas */
+            --font-title: 'Playfair Display', serif; /* Fonte elegante para títulos */
+            --font-body: 'Roboto', sans-serif;       /* Fonte legível para o corpo */
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--light-bg);
+            color: var(--primary-text);
+        }
+
+        /* Cabeçalho com imagem de fundo (Hero) */
+        .hero-header {
+            height: 30vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/45911/peacock-plumage-bird-peafowl-45911.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: super;
+        }
+        .hero-header h1 {
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 3.5rem;
+            
+        }
+
+        /* Botões de Filtro */
+        .filter-btn {
+            border: 1px solid var(--secondary-brown);
+            color: var(--secondary-brown);
+            margin: 5px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--secondary-brown);
+            color: #ffffff;
+            border-color: var(--secondary-brown);
+        }
+
+        /* Cards do Menu */
+        .menu-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: box-shadow 0.3s ease;
+        }
+        .menu-card:hover {
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .menu-card .card-body {
+            padding: 1rem;
+        }
+        .menu-card .card-title {
+            font-family: var(--font-title);
+            color: var(--primary-brown);
+        }
+        .menu-card .card-text {
+            color: var(--primary-text);
+        }
+        .menu-card .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-yellow);
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+        .menu-card .details-btn {
+            background-color: var(--primary-brown);
+            border-color: var(--primary-brown);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #e0e0d1;
+            border-top: 1px solid var(--border-color);
+        }
+        footer p, footer a {
+            color: var(--primary-text);
+        }
+
+        /* Animação do Grid de Itens */
+        .menu-item-col {
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Estilos para o Modal */
+        .modal-title-custom {
+             font-family: var(--font-title);
+             color: var(--primary-brown);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="hero-header text-white text-center">
+        <div class="container">
+            <h1 class="display-3">Chácara Irmãos Uchôa</h1>
+        </div>
+    </header>
+
+    <main class="container my-5" id="menu">
+
+        <!-- FILTROS DE CATEGORIA -->
+        <div id="filters" class="text-center mb-5">
+            <button class="btn filter-btn active" data-filter=".petisco">Petiscos</button>
+            <button class="btn filter-btn" data-filter=".refeicao">Refeições</button>
+            <button class="btn filter-btn" data-filter=".bebida">Bebidas</button>
+            <button class="btn filter-btn" data-filter=".alcoolica">Bebidas Alcoólicas</button>
+        </div>
+
+        <!-- GRID DE PRATOS (ORGANIZADO EM COLUNA ÚNICA) -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="row g-3 menu-grid">
+            
+                    <!-- ====== PETISCOS ====== -->
+                    <div class="col-12 menu-item-col petisco">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Batata Frita da Casa</h5>
+                                    <span class="price">R$ 25,00</span>
+                                </div>
+                                <p class="card-text">Porção generosa de batatas sequinhas e crocantes, perfeitas para compartilhar.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Batata Frita da Casa" data-desc="Porção generosa de batatas sequinhas e crocantes, perfeitas para compartilhar.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col petisco">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Aipim Frito com Manteiga</h5>
+                                    <span class="price">R$ 28,00</span>
+                                </div>
+                                <p class="card-text">Aipim (macaxeira) cozido e frito, servido com manteiga da terra derretida.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Aipim Frito com Manteiga da Terra" data-desc="Aipim (macaxeira) cozido e frito, servido com manteiga da terra derretida.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col petisco">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Calabresa Acebolada</h5>
+                                    <span class="price">R$ 35,00</span>
+                                </div>
+                                <p class="card-text">Linguiça calabresa fatiada e salteada com anéis de cebola dourada na cachaça.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Calabresa Acebolada" data-desc="Linguiça calabresa fatiada e salteada com anéis de cebola dourada na cachaça.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col petisco">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Queijo Coalho na Brasa</h5>
+                                    <span class="price">R$ 22,00</span>
+                                </div>
+                                <p class="card-text">Espeto de queijo coalho assado na brasa, servido com mel de engenho.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Queijo Coalho na Brasa" data-desc="Espeto de queijo coalho assado na brasa, servido com mel de engenho.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col petisco">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Pastel de Carne de Sol</h5>
+                                    <span class="price">R$ 12,00</span>
+                                </div>
+                                <p class="card-text">Unidade de pastel crocante recheado com carne de sol desfiada e catupiry.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Pastel de Carne de Sol" data-desc="Unidade de pastel crocante recheado com carne de sol desfiada e catupiry.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== REFEIÇÕES ====== -->
+                    <div class="col-12 menu-item-col refeicao">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Peixe na Telha com Baião</h5>
+                                    <span class="price">R$ 75,00</span>
+                                </div>
+                                <p class="card-text">Posta de peixe fresco assado na telha com o autêntico baião de dois cearense.</p>
+                                <div class="text-end">
+                                     <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Peixe na Telha com Baião de Dois" data-desc="Posta de peixe fresco assado na telha com o autêntico baião de dois cearense.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col refeicao">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Churrasco Misto Família</h5>
+                                    <span class="price">R$ 120,00</span>
+                                </div>
+                                <p class="card-text">Seleção de carnes na brasa (bovina, suína, frango), linguiça, baião, farofa e vinagrete. Serve 3-4 pessoas.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Churrasco Misto para Família" data-desc="Seleção de carnes na brasa (bovina, suína, frango), linguiça, baião, farofa e vinagrete. Serve 3 a 4 pessoas.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col refeicao">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Carne de Sol com Macaxeira</h5>
+                                    <span class="price">R$ 85,00</span>
+                                </div>
+                                <p class="card-text">Carne de sol de primeira desfiada e acebolada, servida com macaxeira frita ou cozida.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Carne de Sol com Macaxeira" data-desc="Carne de sol de primeira desfiada e acebolada, servida com macaxeira frita ou cozida na manteiga da terra.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col refeicao">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Galinha à Cabidela</h5>
+                                    <span class="price">R$ 68,00</span>
+                                </div>
+                                <p class="card-text">Prato tradicional com galinha ao molho pardo, acompanha arroz branco e pirão.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Galinha à Cabidela" data-desc="Prato tradicional com galinha caipira cozida lentamente em seu próprio sangue (molho pardo), acompanha arroz branco e pirão.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== BEBIDAS ====== -->
+                    <div class="col-12 menu-item-col bebida">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Copo de Suco</h5>
+                                    <span class="price">R$ 10,00</span>
+                                </div>
+                                <p class="card-text">Copo de 500ml. Consulte os sabores de frutas frescas da estação (caju, acerola, etc).</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Copo de Suco" data-desc="Copo de 500ml. Consulte os sabores de frutas frescas da estação (caju, acerola, graviola, etc).">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col bebida">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Jarra de Suco</h5>
+                                    <span class="price">R$ 28,00</span>
+                                </div>
+                                <p class="card-text">Jarra de 1,5L para toda a família. Consulte os sabores da estação.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Jarra de Suco" data-desc="Jarra de 1,5L para toda a família. Consulte os sabores da estação.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col bebida">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Refrigerante (Lata)</h5>
+                                    <span class="price">R$ 6,00</span>
+                                </div>
+                                <p class="card-text">Lata 350ml. Consulte os sabores disponíveis.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Refrigerante (Lata)" data-desc="Lata 350ml. Consulte os sabores disponíveis.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col bebida">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Refrigerante (2 Litros)</h5>
+                                    <span class="price">R$ 12,00</span>
+                                </div>
+                                <p class="card-text">Garrafa de 2 litros para compartilhar com a família.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Refrigerante (2 Litros)" data-desc="Garrafa de 2 litros para compartilhar com a família. Consulte os sabores disponíveis.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-12 menu-item-col bebida">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Água de Coco Natural</h5>
+                                    <span class="price">R$ 8,00</span>
+                                </div>
+                                <p class="card-text">Copo de 500ml de água de coco gelada, direto da fruta.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Água de Coco Natural" data-desc="Copo de 500ml de água de coco gelada, direto da fruta.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-12 menu-item-col bebida">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Água Mineral</h5>
+                                    <span class="price">R$ 4,00</span>
+                                </div>
+                                <p class="card-text">Garrafa de 500ml, com ou sem gás.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Água Mineral" data-desc="Garrafa de 500ml, com ou sem gás.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== BEBIDAS ALCOÓLICAS ====== -->
+                    <div class="col-12 menu-item-col alcoolica">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Caipirinha Tradicional</h5>
+                                    <span class="price">R$ 22,00</span>
+                                </div>
+                                <p class="card-text">Cachaça, limão, açúcar e gelo. O clássico brasileiro refrescante.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Caipirinha Tradicional" data-desc="Cachaça, limão, açúcar e gelo. O clássico brasileiro refrescante.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col alcoolica">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Cerveja (Garrafa 600ml)</h5>
+                                    <span class="price">R$ 14,00</span>
+                                </div>
+                                <p class="card-text">Consulte as marcas disponíveis.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Cerveja (Garrafa 600ml)" data-desc="Consulte as marcas disponíveis.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col alcoolica">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Dose de Cachaça Artesanal</h5>
+                                    <span class="price">R$ 9,00</span>
+                                </div>
+                                <p class="card-text">Dose de cachaça selecionada da região.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Dose de Cachaça Artesanal" data-desc="Dose de cachaça selecionada da região.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="pt-5 pb-4">
+        <div class="container text-center">
+             <p class="mb-2">&copy; 2025 Chácara Irmãos Uchôa. Todos os direitos reservados.</p>
+             <p>Siga-nos nas redes sociais: 
+                <a href="#" class="ms-2"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" class="ms-2"><i class="fab fa-facebook-f fa-lg"></i></a>
+             </p>
+        </div>
+    </footer>
+
+    <!-- Modal de Detalhes Simplificado -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title modal-title-custom" id="detailsModalLabel">Detalhes do Item</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <h3 id="modalName" class="font-weight-bold"></h3>
+            <p id="modalDesc"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Bootstrap JS (Para funcionalidades como o menu responsivo) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Isotope JS (Para a mágica dos filtros) -->
+    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+    
+    <!-- Script Interno (Toda a interatividade fica aqui) -->
+    <script>
+        window.onload = () => {
+            // Inicializa o Isotope para o grid de menu
+            let menuGrid = document.querySelector('.menu-grid');
+            if (menuGrid) {
+                let iso = new Isotope(menuGrid, {
+                    itemSelector: '.menu-item-col',
+                    layoutMode: 'fitRows',
+                    filter: '.petisco' 
+                });
+
+                let filterButtons = document.querySelectorAll('.filter-btn');
+                filterButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        filterButtons.forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+                        let filterValue = button.getAttribute('data-filter');
+                        iso.arrange({ filter: filterValue });
+                    });
+                });
+            }
+
+            // Lógica para o Modal de Detalhes
+            const detailsModal = document.getElementById('detailsModal');
+            detailsModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const name = button.getAttribute('data-name');
+                const desc = button.getAttribute('data-desc');
+
+                const modalTitle = detailsModal.querySelector('#detailsModalLabel');
+                const modalName = detailsModal.querySelector('#modalName');
+                const modalDesc = detailsModal.querySelector('#modalDesc');
+                
+                modalTitle.textContent = name;
+                modalName.textContent = name;
+                modalDesc.textContent = desc;
+            });
+        };
+    </script>
+</body>
+</html>
