@@ -5,20 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cardápio Profissional - Chácara Irmãos Uchôa</title>
     
-    <!-- Bootstrap CSS (Framework para layout e componentes) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     
-    <!-- Google Fonts & Icons (Para um visual mais elegante) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
-    <!-- Estilos CSS Internos (Toda a personalização visual fica aqui) -->
     <style>
         /* Paleta de Cores: Rústico (Marrom e Amarelo) */
         :root {
-            --primary-brown: #5d4037;      /* Marrom escuro para títulos e botões */
+            --primary-brown: #5d4037;     /* Marrom escuro para títulos e botões */
             --secondary-brown: #795548;   /* Marrom médio para filtros */
             --accent-yellow: #ffc107;     /* Amarelo quente para preços */
             --light-bg: #f5f5f0;          /* Fundo bege, como papel reciclado */
@@ -124,39 +121,60 @@
              font-family: var(--font-title);
              color: var(--primary-brown);
         }
+/* Estilo para a barra de filtros */
+#filters {
+    display: flex;
+    justify-content: center; /* Centraliza os botões por padrão (Desktop) */
+    white-space: nowrap; 
+    padding-bottom: 10px;
+}
+
+/* Aplica a rolagem SOMENTE em telas menores que 992px (Tablets e Celulares) */
+@media (max-width: 991.98px) {
+    #filters {
+        justify-content: flex-start; /* Alinha à esquerda para o scroll funcionar */
+        overflow-x: auto; /* Ativa a rolagem horizontal */
+        -webkit-overflow-scrolling: touch;
+        margin-left: -1rem; /* Compensa o padding do container pai para ir até a borda */
+        margin-right: -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Esconde a barra de rolagem visualmente */
+    #filters::-webkit-scrollbar {
+        display: none;
+    }
+}       
     </style>
 </head>
 <body>
 
-    <!-- CABEÇALHO -->
     <header class="hero-header text-white text-center">
         <div class="container">
             <h1 class="display-3">Chácara Irmãos Uchôa</h1>
         </div>
     </header>
 
-    <main class="container my-5" id="menu">
+        <main class="container mt-3 mb-5" id="menu">
 
-        <!-- FILTROS DE CATEGORIA -->
-        <div id="filters" class="text-center mb-5">
+        <div id="filters" class="mb-5">
             <button class="btn filter-btn active" data-filter=".petisco">Petiscos</button>
             <button class="btn filter-btn" data-filter=".refeicao">Refeições</button>
             <button class="btn filter-btn" data-filter=".bebida">Bebidas</button>
             <button class="btn filter-btn" data-filter=".alcoolica">Bebidas Alcoólicas</button>
         </div>
 
-        <!-- GRID DE PRATOS (ORGANIZADO EM COLUNA ÚNICA) -->
         <div class="row justify-content-center">
             <div class="col-lg-8 col-md-10">
                 <div class="row g-3 menu-grid">
             
-                    <!-- ====== PETISCOS ====== -->
                     <div class="col-12 menu-item-col petisco">
                         <div class="card menu-card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Batata Frita da Casa</h5>
-                                    <span class="price">R$ 25,00</span>
+                                    <span class="price">R$ 28,00</span>
                                 </div>
                                 <p class="card-text">Porção generosa de batatas sequinhas e crocantes, perfeitas para compartilhar.</p>
                                 <div class="text-end">
@@ -170,7 +188,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Aipim Frito com Manteiga</h5>
-                                    <span class="price">R$ 28,00</span>
+                                    <span class="price">R$ 26,00</span>
                                 </div>
                                 <p class="card-text">Aipim (macaxeira) cozido e frito, servido com manteiga da terra derretida.</p>
                                 <div class="text-end">
@@ -222,17 +240,16 @@
                         </div>
                     </div>
 
-                    <!-- ====== REFEIÇÕES ====== -->
                     <div class="col-12 menu-item-col refeicao">
                         <div class="card menu-card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Peixe na Telha com Baião</h5>
-                                    <span class="price">R$ 75,00</span>
+                                    <span class="price">R$ 85,00</span>
                                 </div>
-                                <p class="card-text">Posta de peixe fresco assado na telha com o autêntico baião de dois cearense.</p>
+                                <p class="card-text">Posta de peixe assado na telha com baião de dois. Opção Individual: R$ 55,00.</p>
                                 <div class="text-end">
-                                     <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Peixe na Telha com Baião de Dois" data-desc="Posta de peixe fresco assado na telha com o autêntico baião de dois cearense.">Ver Detalhes</button>
+                                     <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Peixe na Telha com Baião de Dois" data-desc="Posta de peixe fresco assado na telha com o autêntico baião de dois cearense. Opções: Individual (R$ 55,00) / Para 2 Pessoas (R$ 85,00).">Ver Detalhes</button>
                                 </div>
                             </div>
                         </div>
@@ -242,9 +259,9 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Churrasco Misto Família</h5>
-                                    <span class="price">R$ 120,00</span>
+                                    <span class="price">R$ 165,00</span>
                                 </div>
-                                <p class="card-text">Seleção de carnes na brasa (bovina, suína, frango), linguiça, baião, farofa e vinagrete. Serve 3-4 pessoas.</p>
+                                <p class="card-text">Carnes na brasa, linguiça, baião, farofa e vinagrete. Serve 3-4 pessoas.</p>
                                 <div class="text-end">
                                     <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Churrasco Misto para Família" data-desc="Seleção de carnes na brasa (bovina, suína, frango), linguiça, baião, farofa e vinagrete. Serve 3 a 4 pessoas.">Ver Detalhes</button>
                                 </div>
@@ -256,11 +273,11 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Carne de Sol com Macaxeira</h5>
-                                    <span class="price">R$ 85,00</span>
+                                    <span class="price">R$ 95,00</span>
                                 </div>
-                                <p class="card-text">Carne de sol de primeira desfiada e acebolada, servida com macaxeira frita ou cozida.</p>
+                                <p class="card-text">Carne de sol desfiada com macaxeira. Opção Individual: R$ 60,00.</p>
                                 <div class="text-end">
-                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Carne de Sol com Macaxeira" data-desc="Carne de sol de primeira desfiada e acebolada, servida com macaxeira frita ou cozida na manteiga da terra.">Ver Detalhes</button>
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Carne de Sol com Macaxeira" data-desc="Carne de sol de primeira desfiada e acebolada, servida com macaxeira frita ou cozida. Opções: Individual (R$ 60,00) / Para 2 Pessoas (R$ 95,00).">Ver Detalhes</button>
                                 </div>
                             </div>
                         </div>
@@ -272,21 +289,20 @@
                                     <h5 class="card-title">Galinha à Cabidela</h5>
                                     <span class="price">R$ 68,00</span>
                                 </div>
-                                <p class="card-text">Prato tradicional com galinha ao molho pardo, acompanha arroz branco e pirão.</p>
+                                <p class="card-text">Prato tradicional ao molho pardo com arroz e pirão. Serve 2 pessoas.</p>
                                 <div class="text-end">
-                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Galinha à Cabidela" data-desc="Prato tradicional com galinha caipira cozida lentamente em seu próprio sangue (molho pardo), acompanha arroz branco e pirão.">Ver Detalhes</button>
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Galinha à Cabidela" data-desc="Prato tradicional com galinha caipira cozida lentamente em seu próprio sangue (molho pardo), acompanha arroz branco e pirão. Serve 2 pessoas.">Ver Detalhes</button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ====== BEBIDAS ====== -->
                     <div class="col-12 menu-item-col bebida">
                         <div class="card menu-card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Copo de Suco</h5>
-                                    <span class="price">R$ 10,00</span>
+                                    <span class="price">R$ 8,00</span>
                                 </div>
                                 <p class="card-text">Copo de 500ml. Consulte os sabores de frutas frescas da estação (caju, acerola, etc).</p>
                                 <div class="text-end">
@@ -300,7 +316,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Jarra de Suco</h5>
-                                    <span class="price">R$ 28,00</span>
+                                    <span class="price">R$ 22,00</span>
                                 </div>
                                 <p class="card-text">Jarra de 1,5L para toda a família. Consulte os sabores da estação.</p>
                                 <div class="text-end">
@@ -323,12 +339,12 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 menu-item-col bebida">
+                     <div class="col-12 menu-item-col bebida">
                         <div class="card menu-card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Refrigerante (2 Litros)</h5>
-                                    <span class="price">R$ 12,00</span>
+                                    <span class="price">R$ 14,00</span>
                                 </div>
                                 <p class="card-text">Garrafa de 2 litros para compartilhar com a família.</p>
                                 <div class="text-end">
@@ -337,12 +353,12 @@
                             </div>
                         </div>
                     </div>
-                     <div class="col-12 menu-item-col bebida">
+                   <div class="col-12 menu-item-col bebida">
                         <div class="card menu-card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Água de Coco Natural</h5>
-                                    <span class="price">R$ 8,00</span>
+                                    <span class="price">R$ 9,00</span>
                                 </div>
                                 <p class="card-text">Copo de 500ml de água de coco gelada, direto da fruta.</p>
                                 <div class="text-end">
@@ -351,7 +367,7 @@
                             </div>
                         </div>
                     </div>
-                     <div class="col-12 menu-item-col bebida">
+                   <div class="col-12 menu-item-col bebida">
                         <div class="card menu-card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
@@ -365,14 +381,41 @@
                             </div>
                         </div>
                     </div>
+                    <div class="col-12 menu-item-col bebida">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Energético TNT</h5>
+                                    <span class="price">R$ 10,00</span>
+                                </div>
+                                <p class="card-text">Lata de 269ml. Sabores tradicionais.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Energético TNT" data-desc="Lata de 269ml. Sabores tradicionais.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 menu-item-col bebida">
+                        <div class="card menu-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="card-title">Energético Red Bull</h5>
+                                    <span class="price">R$ 15,00</span>
+                                </div>
+                                <p class="card-text">Lata de 250ml. O energético mais famoso do mundo.</p>
+                                <div class="text-end">
+                                    <button class="btn btn-sm details-btn" data-bs-toggle="modal" data-bs-target="#detailsModal" data-name="Energético Red Bull" data-desc="Lata de 250ml. O energético mais famoso do mundo.">Ver Detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                    <!-- ====== BEBIDAS ALCOÓLICAS ====== -->
                     <div class="col-12 menu-item-col alcoolica">
                         <div class="card menu-card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title">Caipirinha Tradicional</h5>
-                                    <span class="price">R$ 22,00</span>
+                                    <span class="price">R$ 18,00</span>
                                 </div>
                                 <p class="card-text">Cachaça, limão, açúcar e gelo. O clássico brasileiro refrescante.</p>
                                 <div class="text-end">
@@ -414,78 +457,73 @@
         </div>
     </main>
 
-    <!-- RODAPÉ -->
     <footer class="pt-5 pb-4">
         <div class="container text-center">
              <p class="mb-2">&copy; 2025 Chácara Irmãos Uchôa. Todos os direitos reservados.</p>
              <p>Siga-nos nas redes sociais: 
-                <a href="#" class="ms-2"><i class="fab fa-instagram fa-lg"></i></a>
-                <a href="#" class="ms-2"><i class="fab fa-facebook-f fa-lg"></i></a>
+                 <a href="https://www.instagram.com/chacarairmaosuchoas/" class="ms-2"><i class="fab fa-instagram fa-lg"></i></a>
+                 <a href="https://www.facebook.com/share/1AiyECdjQd/" class="ms-2"><i class="fab fa-facebook-f fa-lg"></i></a>
+                 <p class="mb-1"><strong>Reservas e Contato:</strong> (88) 99644-1203</p>
              </p>
         </div>
     </footer>
 
-    <!-- Modal de Detalhes Simplificado -->
     <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title modal-title-custom" id="detailsModalLabel">Detalhes do Item</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <h3 id="modalName" class="font-weight-bold"></h3>
-            <p id="modalDesc"></p>
-          </div>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title modal-title-custom" id="detailsModalLabel">Detalhes do Item</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h3 id="modalName" class="font-weight-bold"></h3>
+                    <p id="modalDesc"></p>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
 
-
-    <!-- Bootstrap JS (Para funcionalidades como o menu responsivo) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Isotope JS (Para a mágica dos filtros) -->
     <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
     
-    <!-- Script Interno (Toda a interatividade fica aqui) -->
     <script>
-        window.onload = () => {
-            // Inicializa o Isotope para o grid de menu
-            let menuGrid = document.querySelector('.menu-grid');
-            if (menuGrid) {
-                let iso = new Isotope(menuGrid, {
-                    itemSelector: '.menu-item-col',
-                    layoutMode: 'fitRows',
-                    filter: '.petisco' 
-                });
-
-                let filterButtons = document.querySelectorAll('.filter-btn');
-                filterButtons.forEach(button => {
-                    button.addEventListener('click', () => {
-                        filterButtons.forEach(btn => btn.classList.remove('active'));
-                        button.classList.add('active');
-                        let filterValue = button.getAttribute('data-filter');
-                        iso.arrange({ filter: filterValue });
-                    });
-                });
-            }
-
-            // Lógica para o Modal de Detalhes
-            const detailsModal = document.getElementById('detailsModal');
-            detailsModal.addEventListener('show.bs.modal', function (event) {
-                const button = event.relatedTarget;
-                const name = button.getAttribute('data-name');
-                const desc = button.getAttribute('data-desc');
-
-                const modalTitle = detailsModal.querySelector('#detailsModalLabel');
-                const modalName = detailsModal.querySelector('#modalName');
-                const modalDesc = detailsModal.querySelector('#modalDesc');
-                
-                modalTitle.textContent = name;
-                modalName.textContent = name;
-                modalDesc.textContent = desc;
+    window.onload = () => {
+        // Inicializa o Isotope para o grid de menu
+        let menuGrid = document.querySelector('.menu-grid');
+        if (menuGrid) {
+            let iso = new Isotope(menuGrid, {
+                itemSelector: '.menu-item-col',
+                layoutMode: 'fitRows',
+                filter: '.petisco' 
             });
-        };
+
+            let filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    let filterValue = button.getAttribute('data-filter');
+                    iso.arrange({ filter: filterValue });
+                });
+            });
+        }
+
+        // Lógica para o Modal de Detalhes
+        const detailsModal = document.getElementById('detailsModal');
+        detailsModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const name = button.getAttribute('data-name');
+            const desc = button.getAttribute('data-desc');
+
+            const modalTitle = detailsModal.querySelector('#detailsModalLabel');
+            const modalName = detailsModal.querySelector('#modalName');
+            const modalDesc = detailsModal.querySelector('#modalDesc');
+            
+            modalTitle.textContent = name;
+            modalName.textContent = name;
+            modalDesc.textContent = desc;
+        });
+    };
     </script>
 </body>
 </html>
